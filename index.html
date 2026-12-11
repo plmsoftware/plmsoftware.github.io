@@ -4,25 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PLM Software</title>
-<meta name="description" content="PLM Software: aplicaciones para ingeniería y productividad hechas en Cuenca, Ecuador. Ecua-signed, firma electrónica de PDF y planos.">
+<meta name="description" content="PLM Software: aplicaciones para ingeniería, productividad y música hechas en Cuenca, Ecuador. Ecua-signed (firma electrónica de PDF y planos), Fichas Puntos de Control, Obra EC y MAQMUSIC.">
 <link rel="icon" href="ecua-signed.png">
 <style>
 :root{
-  --bg:#f6f7f9; --surface:#ffffff; --ink:#14202e; --muted:#5b6876; --line:#e2e6eb;
-  --brand:#1f3a5f; --brand-2:#2c5a8c; --accent:#1e8e3e; --chip:#eaf1f8;
+--bg:#f6f7f9; --surface:#ffffff; --ink:#14202e; --muted:#5b6876; --line:#e2e6eb;
+--brand:#1f3a5f; --brand-2:#2c5a8c; --accent:#1e8e3e; --chip:#eaf1f8;
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0e141b; --surface:#16202b; --ink:#e8eef5; --muted:#9aa8b6; --line:#24313f;
-    --brand:#8fb4e0; --brand-2:#b3cdee; --accent:#4cc27a; --chip:#1d2b3a;
-  }
+:root:not([data-theme="light"]){
+--bg:#0e141b; --surface:#16202b; --ink:#e8eef5; --muted:#9aa8b6; --line:#24313f;
+--brand:#8fb4e0; --brand-2:#b3cdee; --accent:#4cc27a; --chip:#1d2b3a;
+}
 }
 :root[data-theme="dark"]{
-  --bg:#0e141b; --surface:#16202b; --ink:#e8eef5; --muted:#9aa8b6; --line:#24313f;
-  --brand:#8fb4e0; --brand-2:#b3cdee; --accent:#4cc27a; --chip:#1d2b3a;
+--bg:#0e141b; --surface:#16202b; --ink:#e8eef5; --muted:#9aa8b6; --line:#24313f;
+--brand:#8fb4e0; --brand-2:#b3cdee; --accent:#4cc27a; --chip:#1d2b3a;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--brand-2)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -34,15 +35,22 @@ header{border-bottom:1px solid var(--line);background:var(--surface)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo b{color:#0e141b}}
 nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:15px}
 nav a:hover{color:var(--ink)}
-.hero{padding:72px 0 56px}
+.hero{padding:72px 0 40px}
 .hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 16px;max-width:760px}
 .hero p{font-size:18px;color:var(--muted);max-width:640px;margin:0}
-section{padding:40px 0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.cats a{background:var(--chip);color:var(--brand-2);text-decoration:none;font-weight:600;font-size:14px;padding:6px 14px;border-radius:99px}
+section{padding:32px 0}
 h2{font-size:24px;margin:0 0 20px}
+.cat-title{display:flex;align-items:center;gap:10px;font-size:22px;margin:0 0 6px}
+.cat-sub{margin:0 0 18px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
 .app{display:flex;gap:16px;align-items:flex-start}
-.app img{width:64px;height:64px;border-radius:14px;flex:none}
+.app img,.ico{width:64px;height:64px;border-radius:14px;flex:none}
+.ico{display:grid;place-items:center;font-size:30px;color:#fff}
+.ico.eng{background:#2c5a8c}
+.ico.mus{background:#7a3fb0}
 .app h3{margin:0 0 4px;font-size:19px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
 .chip{background:var(--chip);color:var(--brand-2);font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
@@ -56,85 +64,157 @@ h2{font-size:24px;margin:0 0 20px}
 .btn.alt{background:transparent;color:var(--brand-2);border:1px solid var(--line)}
 .soon{border-style:dashed}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media (max-width:720px){.about{grid-template-columns:1fr}.hero{padding:48px 0 36px}nav a{margin-left:12px}}
+@media (max-width:720px){.about{grid-template-columns:1fr}.hero{padding:48px 0 28px}nav a{margin-left:12px}}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
 dt{color:var(--muted)}dd{margin:0}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0;color:var(--muted);font-size:14px}
 footer .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
-  <link rel="canonical" href="https://plmsoftware.net/">
+<link rel="canonical" href="https://plmsoftware.net/">
 </head>
 <body>
 <header>
-  <div class="wrap nav">
-    <a class="logo" href="#"><b>PLM</b> PLM Software</a>
-    <nav>
-      <a href="#apps">Aplicaciones</a>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#contacto">Contacto</a>
-      <a href="privacidad.html">Privacidad</a>
-    </nav>
-  </div>
+<div class="wrap nav">
+<a class="logo" href="#"><b>PLM</b> PLM Software</a>
+<nav>
+<a href="#apps">Aplicaciones</a>
+<a href="#nosotros">Nosotros</a>
+<a href="#contacto">Contacto</a>
+<a href="privacidad.html">Privacidad</a>
+</nav>
+</div>
 </header>
 
 <main class="wrap">
-  <div class="hero">
-    <h1>Software práctico para profesionales en Ecuador</h1>
-    <p>En PLM Software desarrollamos aplicaciones para Windows y Android que resuelven tareas del día a día: firma electrónica de documentos, herramientas para ingeniería y productividad.</p>
-  </div>
+<div class="hero">
+<h1>Software práctico para profesionales en Ecuador</h1>
+<p>En PLM Software desarrollamos aplicaciones para Windows y Android que resuelven tareas del día a día: firma electrónica de documentos, herramientas para ingeniería, productividad y música.</p>
+<div class="cats">
+<a href="#productividad">Productividad</a>
+<a href="#ingenieria">Ingeniería</a>
+<a href="#entretenimiento">Entretenimiento</a>
+</div>
+</div>
 
-  <section id="apps">
-    <h2>Aplicaciones</h2>
-    <div class="cards">
-      <article class="card">
-        <div class="app">
-          <img src="ecua-signed.png" alt="Ícono de Ecua-signed">
-          <div>
-            <h3>Ecua-signed</h3>
-            <div class="chips"><span class="chip ok">Windows</span><span class="chip">Android</span></div>
-          </div>
-        </div>
-        <p>Firma electrónica de PDF y planos con tu propio certificado (.p12 / .pfx).</p>
-        <ul>
-          <li>Planos A4 a A0, firma por lotes y en varias hojas</li>
-          <li>Sello con código QR y nombre del firmante</li>
-          <li>Funciona sin internet: tus documentos no salen de tu equipo</li>
-        </ul>
-        <div class="btns">
-          <a class="btn" href="https://apps.microsoft.com/search?query=Ecua-signed">Microsoft Store</a>
-          <a class="btn alt" href="privacidad.html">Política de privacidad</a>
-        </div>
-      </article>
+<div id="apps">
 
-      <article class="card soon">
-        <h3>Próximamente</h3>
-        <p>Estamos trabajando en nuevas herramientas para ingeniería civil, presupuestos de obra y productividad. Escríbenos si te interesa probarlas antes.</p>
-        <div class="btns"><a class="btn alt" href="#contacto">Quiero probarlas</a></div>
-      </article>
-    </div>
-  </section>
+<section id="productividad">
+<h2 class="cat-title">📝 Productividad</h2>
+<p class="cat-sub">Herramientas para trabajar con tus documentos.</p>
+<div class="cards">
+<article class="card">
+<div class="app">
+<img src="ecua-signed.png" alt="Ícono de Ecua-signed">
+<div>
+<h3>Ecua-signed</h3>
+<div class="chips"><span class="chip ok">Windows</span><span class="chip ok">Android</span></div>
+</div>
+</div>
+<p>Firma electrónica de PDF y planos con tu propio certificado (.p12 / .pfx).</p>
+<ul>
+<li>Planos A4 a A0, firma por lotes y en varias hojas</li>
+<li>Sello con código QR y nombre del firmante</li>
+<li>Funciona sin internet: tus documentos no salen de tu equipo</li>
+</ul>
+<div class="btns">
+<a class="btn" href="https://apps.microsoft.com/search?query=Ecua-signed">Microsoft Store</a>
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.plm.ecuasigned">Google Play</a>
+<a class="btn alt" href="privacidad.html">Política de privacidad</a>
+</div>
+</article>
+</div>
+</section>
 
-  <section id="nosotros" class="about">
-    <div class="card">
-      <h2>Nosotros</h2>
-      <p>PLM Software es la marca de desarrollo de software de Paul López M., ingeniero civil con base en Cuenca, Ecuador. Creamos aplicaciones sencillas, seguras y pensadas para el trabajo real de profesionales e independientes.</p>
-    </div>
-    <div class="card" id="contacto">
-      <h2>Contacto</h2>
-      <dl>
-        <dt>Correo</dt><dd><a href="mailto:contacto@plmsoftware.net">contacto@plmsoftware.net</a></dd>
-        <dt>Ciudad</dt><dd>Cuenca, Azuay, Ecuador</dd>
-        <dt>Soporte</dt><dd>Lunes a viernes</dd>
-      </dl>
-    </div>
-  </section>
+<section id="ingenieria">
+<h2 class="cat-title">🏗️ Ingeniería</h2>
+<p class="cat-sub">Para ingenieros, topógrafos y residentes de obra.</p>
+<div class="cards">
+<article class="card">
+<div class="app">
+<div class="ico eng" aria-hidden="true">📍</div>
+<div>
+<h3>Fichas Puntos de Control</h3>
+<div class="chips"><span class="chip ok">Windows</span></div>
+</div>
+</div>
+<p>Fichas (monografías) de puntos de control para tu red geodésica, listas para entregar.</p>
+<ul>
+<li>Importa listas de coordenadas y fotos</li>
+<li>Informe tipo exportable a Word y PDF</li>
+<li>Ecuador por defecto, con los principales sistemas de coordenadas de América</li>
+</ul>
+<div class="btns">
+<a class="btn" href="https://apps.microsoft.com/search?query=Fichas%20Puntos%20de%20Control">Microsoft Store</a>
+</div>
+</article>
+
+<article class="card soon">
+<div class="app">
+<div class="ico eng" aria-hidden="true">🧱</div>
+<div>
+<h3>Obra EC</h3>
+<div class="chips"><span class="chip">Android</span><span class="chip">Próximamente</span></div>
+</div>
+</div>
+<p>El complemento de obra en tu celular, para residentes y maestros sin computadora.</p>
+<ul>
+<li>Libro de obra y planillas con mediciones</li>
+<li>Proformas y bases de precios</li>
+</ul>
+<div class="btns"><a class="btn alt" href="#contacto">Quiero probarla</a></div>
+</article>
+</div>
+</section>
+
+<section id="entretenimiento">
+<h2 class="cat-title">🎵 Entretenimiento</h2>
+<p class="cat-sub">Para quienes crean música.</p>
+<div class="cards">
+<article class="card">
+<div class="app">
+<div class="ico mus" aria-hidden="true">🎙️</div>
+<div>
+<h3>MAQMUSIC</h3>
+<div class="chips"><span class="chip ok">Android</span></div>
+</div>
+</div>
+<p>Maquetas musicales para compositores y artistas: graba, escribe y arma tu idea desde el celular.</p>
+<ul>
+<li>Grabación por pistas con metrónomo y loop</li>
+<li>Instrumentos virtuales y bases por género</li>
+<li>Letra con acordes, afinador y detección de acordes</li>
+<li>Mezcla y exporta en WAV para compartir</li>
+</ul>
+<div class="btns">
+<a class="btn" href="https://play.google.com/store/apps/details?id=com.plm.maqmusic">Google Play</a>
+</div>
+</article>
+</div>
+</section>
+
+</div>
+
+<section id="nosotros" class="about">
+<div class="card">
+<h2>Nosotros</h2>
+<p>PLM Software es la marca de desarrollo de software de Paul López M., ingeniero civil con base en Cuenca, Ecuador. Creamos aplicaciones sencillas, seguras y pensadas para el trabajo real de profesionales e independientes.</p>
+</div>
+<div class="card" id="contacto">
+<h2>Contacto</h2>
+<dl>
+<dt>Correo</dt><dd><a href="mailto:contacto@plmsoftware.net">contacto@plmsoftware.net</a></dd>
+<dt>Ciudad</dt><dd>Cuenca, Azuay, Ecuador</dd>
+<dt>Soporte</dt><dd>Lunes a viernes</dd>
+</dl>
+</div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap row">
-    <span>© 2026 PLM Software · Lopez Mancheno Paul Sebastian · Cuenca, Ecuador</span>
-    <a href="privacidad.html">Política de privacidad</a>
-  </div>
+<div class="wrap row">
+<span>© 2026 PLM Software · Lopez Mancheno Paul Sebastian · Cuenca, Ecuador</span>
+<a href="privacidad.html">Política de privacidad</a>
+</div>
 </footer>
 </body>
 </html>
